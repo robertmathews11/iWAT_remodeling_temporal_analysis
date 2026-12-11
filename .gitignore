@@ -1,0 +1,13 @@
+*.Rproj
+.Rproj.user
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+.quarto
+.posit/assistant
+app/
+data/
+images/
+_targets/
+results/
