@@ -8238,8 +8238,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "robertmathews11",
       "RemoteRepo": "tiABBA",
-      "RemoteRef": "master",
-      "RemoteSha": "5a84f11391fd051f5d6d5d0ced60191a91c61168"
+      "RemoteRef": "v1.3.3",
+      "RemoteSha": "df61dc96da33bd39f62017391955ea8ee3151785"
     },
     "tibble": {
       "Package": "tibble",
@@ -8680,8 +8680,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "robertmathews11",
       "RemoteRepo": "totoInferno",
-      "RemoteRef": "master",
-      "RemoteSha": "66c609226ea4e6e6037c205788c95a775a910d82"
+      "RemoteRef": "v1.0.0",
+      "RemoteSha": "15c87e02d6474d4b6514aa4bcbbf047288027744"
     },
     "treeio": {
       "Package": "treeio",
