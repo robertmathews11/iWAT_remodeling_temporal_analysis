@@ -7,7 +7,7 @@ save_tfeg_targets <- function(results_tfeg_targets){
   res <- results_tfeg_targets$perm_stats %>%
     list_c() %>%
     rename(tfeg_cluster = cluster, tfeg = tf, target = gene) %>%
-    select(tfeg, target, tfeg_cluster, condition, p_value, observed_cor, null_mean, null_sd, null_iqr, null_median)
+    dplyr::select(tfeg, target, tfeg_cluster, condition, p_value, observed_cor, null_mean, null_sd, null_iqr, null_median)
   
   dorothea_confidence <- dorothea::dorothea_mm
   

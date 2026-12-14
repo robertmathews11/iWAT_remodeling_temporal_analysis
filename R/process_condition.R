@@ -4,7 +4,7 @@ process_condition <- function(units_condition, expr_raw){
   # Find all the genes
   all_genes <- units_condition$clusters %>%
     list_c() %>%
-    select(gene) %>%
+    dplyr::select(gene) %>%
     unique()
   
   # Create annotation for cluster-gene
@@ -21,10 +21,10 @@ process_condition <- function(units_condition, expr_raw){
         arrange(gene)
       
       pull_res[str_c(condition_i,"_cluster")] <- pull_res$cluster
-      pull_res <- pull_res %>% select(!"cluster")
+      pull_res <- pull_res %>% dplyr::select(!"cluster")
       return(pull_res)
     }) %>% list_cbind() %>%
-    select(!"gene...3")
+    dplyr::select(!"gene...3")
   colnames(res_clusters)[1] <- "gene"
   
   # Pull expression, add the condition, gene, and cluster
@@ -35,11 +35,11 @@ process_condition <- function(units_condition, expr_raw){
       pull_expr <- pull_expr$expr_mean[[1]]
       
       filter_clusters <- res_clusters %>%
-        select(c(contains(condition_i), "gene")) %>%
+        dplyr::select(c(contains(condition_i), "gene")) %>%
         na.omit()
       filter_clusters$clusters <- filter_clusters[[str_c(condition_i,"_cluster")]]
       filter_clusters <- filter_clusters %>%
-        select(!contains(condition_i))
+        dplyr::select(!contains(condition_i))
       
       res <- pull_expr %>%
         rownames_to_column(var = "gene") %>%
@@ -52,7 +52,7 @@ process_condition <- function(units_condition, expr_raw){
     distinct(condition) %>%
     pmap(\(condition_i){
       filter_res <- expr_raw %>%
-        select(contains(condition_i)) %>%
+        dplyr::select(contains(condition_i)) %>%
         filter(row.names(.) %in% all_genes$gene) %>%
         group_raw_expr(input_condition = condition_i)
       
@@ -83,7 +83,7 @@ process_condition <- function(units_condition, expr_raw){
   
   # Find the cluster intersections
   gene_combos <- units_condition %>%
-    select(condition, clusters) %>%
+    dplyr::select(condition, clusters) %>%
     pmap(\(condition_i, clusters_i){
       res <- clusters_i %>%
         mutate(cluster = str_c(condition_i,"_",cluster))

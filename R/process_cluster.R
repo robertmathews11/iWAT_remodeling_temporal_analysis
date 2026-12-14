@@ -8,7 +8,7 @@ process_cluster <- function(input_results, ...){
           # Pull the genes
           pull_genes <- clusters %>%
             filter(cluster == cluster_i) %>%
-            select(gene) %>%
+            dplyr::select(gene) %>%
             deframe()
           
           pull_expr <- expr_mean %>%

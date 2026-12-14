@@ -5,7 +5,7 @@ process_representatives <- function(results_cluster, expr_raw){
   
   pull_vst <- expr_raw %>%
     filter(row.names(.) %in% pull_genes) %>%
-    select(contains(results_cluster$condition))
+    dplyr::select(contains(results_cluster$condition))
   pull_norm <- results_cluster$expr_mean[[1]]
   
   # Reproducibility: sum of variance at each time point
@@ -13,7 +13,7 @@ process_representatives <- function(results_cluster, expr_raw){
     unique() %>%
     map_dfr(\(time_i){
       pull_vst %>%
-        select(contains(time_i)) %>%
+        dplyr::select(contains(time_i)) %>%
         apply(MARGIN = 1, var)
     }) %>% apply(MARGIN = 2, sum)
   
@@ -59,7 +59,7 @@ process_representatives <- function(results_cluster, expr_raw){
     expr_max = apply(pull_vst,1,max)
   ) %>%
     mutate(expr_amp = expr_max - expr_min) %>%
-    select(c("gene","expr_amp")) %>%
+    dplyr::select(c("gene","expr_amp")) %>%
     arrange(expr_amp) %>%
     mutate(rank_amp = seq(1:nrow(pull_vst))) %>%
     mutate(rank_amp = rescale(rank_amp, to = c(0,1)))
@@ -71,10 +71,10 @@ process_representatives <- function(results_cluster, expr_raw){
     left_join(y = res_amp, by = "gene")
   
   res_sum_ranks <- res_all_ranks %>%
-    select(c("gene",contains("rank")))
+    dplyr::select(c("gene",contains("rank")))
   res_sum_ranks <- res_sum_ranks %>%
-    mutate(rank_sum = apply(res_sum_ranks %>% select(!"gene"), 1, sum)) %>%
-    select(c("gene","rank_sum")) %>%
+    mutate(rank_sum = apply(res_sum_ranks %>% dplyr::select(!"gene"), 1, sum)) %>%
+    dplyr::select(c("gene","rank_sum")) %>%
     left_join(y = res_all_ranks, by = "gene")
   
   res_combined <- res_sum_ranks %>%

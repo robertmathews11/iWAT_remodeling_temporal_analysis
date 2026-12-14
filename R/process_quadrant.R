@@ -85,12 +85,12 @@ process_quadrant <- function(input_condition, input_expr){
       
     }) %>%
     list_rbind() %>%
-    select(c("gene","diff_expr", "diff_amp", "self_cor", "annotation", "alf_cluster", "tan_cluster"))
+    dplyr::select(c("gene","diff_expr", "diff_amp", "self_cor", "annotation", "alf_cluster", "tan_cluster"))
   
   # Isolate annotation group genes for label preference
   unique_annotation_set <- res_combined %>%
     filter(annotation != "Transcriptome") %>%
-    select(gene) %>%
+    dplyr::select(gene) %>%
     deframe() %>%
     unique()
   
@@ -109,11 +109,11 @@ process_quadrant <- function(input_condition, input_expr){
   # Find expression for examples
   diff_expr_genes <- res_plot_scored %>%
     slice_max(diff_expr, n = 3) %>%
-    select(gene) %>%
+    dplyr::select(gene) %>%
     mutate(quadrant = "diff_expr")
   extremes_genes <- extremes[["Top"]] %>%
     list_c() %>%
-    select(gene, quadrant) %>%
+    dplyr::select(gene, quadrant) %>%
     rbind(diff_expr_genes)
   
   extremes_ratio <- extremes[["Ratio"]] %>%

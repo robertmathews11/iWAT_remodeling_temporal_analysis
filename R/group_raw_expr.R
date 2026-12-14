@@ -1,6 +1,6 @@
 group_raw_expr <- function(input_expr, input_condition){
   
-  filter_expr <- input_expr %>% select(contains(input_condition))
+  filter_expr <- input_expr %>% dplyr::select(contains(input_condition))
   
   data.frame(
     zt_00 = filter_expr[,str_detect(colnames(filter_expr),"8AM")] %>% apply(., 1, mean),

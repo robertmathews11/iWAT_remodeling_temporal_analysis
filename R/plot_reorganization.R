@@ -14,8 +14,8 @@ plot_reorganization <- function(input_1, input_2, reverse_order = FALSE, set_fil
   
   # Links only for genes present in both conditions; colored by ALF cluster
   links <- inner_join(
-    input_1 %>% select(gene, x, y, color),
-    input_2 %>% select(gene, xend = x, yend = y),
+    input_1 %>% dplyr::select(gene, x, y, color),
+    input_2 %>% dplyr::select(gene, xend = x, yend = y),
     by = "gene"
   )
   

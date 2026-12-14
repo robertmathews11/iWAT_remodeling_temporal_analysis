@@ -4,7 +4,7 @@ save_go_results <- function(results_cluster){
   if(!dir.exists(set_filepath_count)) dir.create(set_filepath_count)
 
   res <- results_cluster %>%
-    select(condition, annotation, cluster_name, go_count) %>%
+    dplyr::select(condition, annotation, cluster_name, go_count) %>%
     pmap(\(condition_i, annotation_i, cluster_name_i, go_count_i){
       go_count_i %>%
         mutate(condition = condition_i,
@@ -22,7 +22,7 @@ save_go_results <- function(results_cluster){
   
   
   res <- results_cluster %>%
-    select(condition, annotation, cluster_name, go_enrichment) %>%
+    dplyr::select(condition, annotation, cluster_name, go_enrichment) %>%
     pmap(\(condition_i, annotation_i, cluster_name_i, go_enrichment_i){
       go_enrichment_i %>%
         mutate(condition = condition_i,

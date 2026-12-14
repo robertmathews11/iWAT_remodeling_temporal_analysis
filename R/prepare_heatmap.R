@@ -6,7 +6,7 @@ prepare_heatmap <- function(input_time_data, input_cluster){
   
   # Assign colors
   annotation_names <- input_cluster %>%
-    select(gene, cluster) %>%
+    dplyr::select(gene, cluster) %>%
     column_to_rownames(var = "gene")
   annotation_colors <- input_cluster %>%
     distinct(cluster, color) %>%

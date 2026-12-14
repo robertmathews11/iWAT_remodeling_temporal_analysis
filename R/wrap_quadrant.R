@@ -27,7 +27,7 @@ wrap_quadrant <- function(results_quadrant){
   
   # Pull colors
   pull_colors <- color_pal[1:length(unique(res_plot_adjusted$annotation)),] %>%
-    select(color) %>%
+    dplyr::select(color) %>%
     mutate(annotation = sort(unique(res_plot_adjusted$annotation))) %>%
     rbind(data.frame(color = "grey50", annotation = "Not Extreme"))
 
@@ -113,7 +113,7 @@ wrap_quadrant <- function(results_quadrant){
 
   # Examples for diff_total
   res_examples <- results_quadrant[["extremes_expr"]] %>%
-    select(gene, quadrant) %>%
+    dplyr::select(gene, quadrant) %>%
     pmap(\(gene_i, quadrant_i){
       set_path <- file.path(set_filepath_examples,str_c(quadrant_i,"_",gene_i))
       set_path <- str_remove_all(set_path, " ")
@@ -129,10 +129,10 @@ wrap_quadrant <- function(results_quadrant){
           mutate(condition = "tan", group = "tan", color = "blue", linewidth = 2)
       ) %>% mutate(fill = "pink")
       pull_lower <- combine_res %>% filter(condition == "alf") %>%
-        select(time, expression) %>%
+        dplyr::select(time, expression) %>%
         rename(spread_lower = expression)
       pull_upper <- combine_res %>% filter(condition == "tan") %>%
-        select(time, expression) %>%
+        dplyr::select(time, expression) %>%
         rename(spread_upper = expression)
       
       combine_res %>%

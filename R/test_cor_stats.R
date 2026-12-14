@@ -22,7 +22,7 @@ test_cor_stats <- function(expr_base, expr_compare){
       null_mean = mean(null_means),
       null_sd = sd(null_means),
       null_iqr = IQR(null_means),
-      p_value = mean(null_means > obs_mean),
+      p_value = mean(null_means >= obs_mean),
       gene = compare_name_i
     )
   })

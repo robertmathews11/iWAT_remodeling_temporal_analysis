@@ -13,7 +13,7 @@ plot_go_dotplot <- function(input_results, set_filepath){
   plot_enrichment <- plot_enrichment[1:5,]
   
   p1 <- plot_enrichment %>%
-    select(log2FE, Description, RichFactor, zScore) %>%
+    dplyr::select(log2FE, Description, RichFactor, zScore) %>%
     na.omit() %>%
     ggplot(aes(x = log2FE, y = Description, size = RichFactor, color = zScore)) +
     geom_point() +

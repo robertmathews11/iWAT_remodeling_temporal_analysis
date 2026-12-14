@@ -71,7 +71,7 @@ test_go_count <- function(gene_symbol, input_universe, data_go, data_mgi){
   filter_top_levels <- bp_levels %>%
     filter(min_level == max_level) %>%
     filter(min_level < 4) %>%
-    select(go_id) %>%
+    dplyr::select(go_id) %>%
     deframe()
   
   gene_term <- data_mgi[set_compare] %>%
@@ -83,7 +83,7 @@ test_go_count <- function(gene_symbol, input_universe, data_go, data_mgi){
   
   filter_counts <- counts %>%
     filter(!go_id %in% filter_top_levels) %>%
-    left_join(y = bp_levels %>% select(go_id,min_level,max_level), by = "go_id")
+    left_join(y = bp_levels %>% dplyr::select(go_id,min_level,max_level), by = "go_id")
   
   # CAT the terms onto filter_counts
   gene_term_join <- filter_counts %>%
@@ -91,7 +91,7 @@ test_go_count <- function(gene_symbol, input_universe, data_go, data_mgi){
     pmap(\(go_id){
       res <- gene_term %>%
         filter(term == go_id) %>%
-        select(gene_id) %>%
+        dplyr::select(gene_id) %>%
         deframe()
       data.frame(
         go_id = go_id,

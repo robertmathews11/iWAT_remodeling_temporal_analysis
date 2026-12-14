@@ -16,7 +16,7 @@ process_island <- function(decisions, expr_raw, pull_res){
   ) %>%
     left_join(y = pull_res, by = "gene")%>%
     na.omit() %>%
-    select(cluster) %>%
+    dplyr::select(cluster) %>%
     unique()
   res_clusters <- if(decisions$condition == "alf"){
     data.frame(
@@ -32,7 +32,7 @@ process_island <- function(decisions, expr_raw, pull_res){
 
   pull_res_corrected <- pull_res %>%
     left_join(res_clusters, by = "cluster") %>%
-    select(gene, cluster_corrected) %>%
+    dplyr::select(gene, cluster_corrected) %>%
     rename(cluster = cluster_corrected)
   
   # Attach character vector of annotation group names present in iWAT counts

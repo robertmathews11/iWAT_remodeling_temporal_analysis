@@ -10,11 +10,11 @@ save_cluster_assignment <- function(results_condition, expr_raw_names){
   res <- unique(results_condition$condition[[1]]) %>%
     map(\(condition_i){
       pull_cluster %>%
-        select(gene,contains(condition_i)) %>%
+        dplyr::select(gene,contains(condition_i)) %>%
         set_names(nm = c("gene","cluster")) %>%
         set_names(nm = c("gene",str_c(condition_i,"_cluster")))
     }) %>% list_cbind() %>%
-    select(!"gene...3")
+    dplyr::select(!"gene...3")
   colnames(res)[1] <- "gene"
   
   # Add information for annotation genes not present in iWAT counts
@@ -47,7 +47,7 @@ save_cluster_assignment <- function(results_condition, expr_raw_names){
     mutate(alf_cluster = str_c("alf_",alf_cluster),
            tan_cluster = str_c("tan_",tan_cluster)) %>%
     pivot_longer(contains("cluster"), values_to = "cluster") %>%
-    select(!name) %>%
+    dplyr::select(!name) %>%
     filter(!str_detect(cluster,"Removed"))
     
   res_intersection <- res_intersection %>%

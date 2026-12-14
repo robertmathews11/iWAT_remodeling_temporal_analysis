@@ -65,7 +65,7 @@ process_tfeg_targets <- function(input_results, expr_raw, ...){
       tf_names <- cluster_pick %>%
         arrange(desc(p_value)) %>%
         filter(!duplicated(target)) %>%
-        select(tf, target)
+        dplyr::select(tf, target)
       
       expr_filter <- input_transcriptome %>%
         filter(row.names(.) %in% cluster_pick$target)

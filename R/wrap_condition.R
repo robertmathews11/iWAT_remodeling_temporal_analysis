@@ -9,14 +9,14 @@ wrap_condition <- function(input_condition){
     map(\(condition_i){
       pull_annotation <- input_condition$clusters[[1]] %>%
         na.omit() %>%
-        select(contains(condition_i)) %>%
+        dplyr::select(contains(condition_i)) %>%
         unique()
       colnames(pull_annotation) <- "cluster"
       
       pull_color <- color_pal[1:length(unique(pull_annotation$cluster)),]
       pull_annotation <- pull_annotation %>%
         left_join(pull_color, by = "cluster") %>%
-        select(cluster, color) %>%
+        dplyr::select(cluster, color) %>%
         mutate(cluster = str_c(condition_i,"_",cluster))
 
     }) %>% list_c()
@@ -40,7 +40,7 @@ wrap_condition <- function(input_condition){
   # Using order of clusters, determined by hierarchical clustering
   cluster_order <- input_clusters %>%
     pivot_longer(cols = contains("cluster"), values_to = "cluster") %>%
-    select(cluster) %>%
+    dplyr::select(cluster) %>%
     deframe() %>%
     unique() %>%
     sort()
@@ -56,14 +56,14 @@ wrap_condition <- function(input_condition){
   prep_redistribution <- input_condition$condition[[1]] %>%
     map(\(condition_i){
       pull_cluster <- input_clusters %>%
-        select(gene,contains(condition_i)) %>%
+        dplyr::select(gene,contains(condition_i)) %>%
         na.omit() %>%
         set_colnames(value = c("gene","cluster")) %>%
         left_join(prepare_colors, by = "cluster")
       pull_expr <- input_condition$expression[[1]] %>%
         filter(condition == condition_i) %>%
         column_to_rownames(var = "gene") %>%
-        select(contains("zt"))
+        dplyr::select(contains("zt"))
       prepare_reorganization(pull_cluster, pull_expr)
     }) %>% set_names(nm = input_condition$condition[[1]])
   

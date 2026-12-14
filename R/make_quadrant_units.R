@@ -17,7 +17,7 @@ make_quadrant_units <- function(results_quadrant, expr_raw){
         row.names = NULL
       ) %>%
         na.omit() %>%
-        select(entrezid, gene)
+        dplyr::select(entrezid, gene)
       
       pull_expr <- expr_raw %>%
         filter(row.names(.) %in% filter_res$gene) %>%
