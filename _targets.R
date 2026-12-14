@@ -201,7 +201,7 @@ targets_tfeg_targets <- list(
   tar_target(file_enrichment_tfeg_targets, save_go_results(export_enrichment_tfeg_targets),
              pattern = map(export_enrichment_tfeg_targets), format = "file")
 )
-### Quadrant designation and HOMER motif preparation "quadrant" Objects ----
+### Quadrant designation "quadrant" Objects ----
 targets_quadrant <- list(
   # Plot the total reorganization
   tar_target(results_quadrant, process_quadrant(results_condition, expr_raw)),
@@ -209,32 +209,15 @@ targets_quadrant <- list(
              format = "file"),
   
   tar_target(units_quadrant, make_quadrant_units(results_quadrant[["extremes_ratio"]], expr_raw)),
-  tar_target(results_enrichment_motif, process_quadrant_units(units_quadrant, expr_raw, data_go = file_data_go, data_mgi = file_data_mgi),
+  tar_target(results_enrichment_quadrant, process_quadrant_units(units_quadrant, expr_raw, data_go = file_data_go, data_mgi = file_data_mgi),
              pattern = map(units_quadrant)),
-  tar_target(plots_enrichment_motif, plot_go_dotplot(results_enrichment_motif$go_enrichment[[1]],
-                                                     set_filepath = file.path("images/quadrant",str_c(results_enrichment_motif$cluster_name[[1]],"_go_enrichment"))),
-             pattern = map(results_enrichment_motif), format = "file"),
+  tar_target(plots_enrichment_quadrant, plot_go_dotplot(results_enrichment_quadrant$go_enrichment[[1]],
+                                                     set_filepath = file.path("images/quadrant",str_c(results_enrichment_quadrant$cluster_name[[1]],"_go_enrichment"))),
+             pattern = map(results_enrichment_quadrant), format = "file"),
   
-  tar_target(file_enrichment_motif, save_go_results(results_enrichment_motif),
+  tar_target(file_enrichment_quadrant, save_go_results(results_enrichment_quadrant),
              format = "file"),
-  tar_target(export_motif, save_motif_input(units_quadrant), pattern = map(units_quadrant), format = "file"),
-  tar_target(export_bg, save_motif_bg(expr_raw), format = "file"),
   tar_target(file_quadrant_results, save_quadrant_results(results_quadrant),
-             format = "file")
-)
-### HOMER Motif "motif" Objects ----
-targets_motif <- list(
-  # Prepare qudrant inputs for HOMER test
-  tar_target(names_motif_enrichment, read_motif_enrichment(units_quadrant$cluster_name)),
-  tar_file_read(units_quadrant_enrichment, "results/homer_motif_enrichment/bg_genes/knownInstances/bg_genes_known_instances.txt",
-                read = read_motif_instances(!!.x, names_motif_enrichment)),
-  tar_target(results_motif_enrichment, process_motif(units_quadrant_enrichment, names_motif_enrichment,
-                                                     results_condition[results_condition$annotation == "Transcriptome",],
-                                                     expr_raw)),
-  tar_target(plots_motif_enrichment, wrap_motif(results_motif_enrichment), format = "file"),
-  tar_target(file_results_motif, write_csv(results_motif_enrichment, file = "results/motif_z_statistic.csv")),
-
-  tar_target(file_string_input, save_motif_carriers(units_quadrant_enrichment, results_motif_enrichment, results_condition, save_family = "ETS"),
              format = "file")
 )
 ### Total Analytical Pipeline ----
@@ -245,6 +228,5 @@ targets_island,
 targets_condition,
 targets_cluster,
 targets_tfeg_targets,
-targets_quadrant,
-targets_motif
+targets_quadrant
 )
